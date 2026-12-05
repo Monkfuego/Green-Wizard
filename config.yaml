@@ -1,0 +1,43 @@
+# QuantForge Configuration
+mode: paper          # paper | live | backtest
+exchange:
+  name: binance
+  api_key: ${EXCHANGE_API_KEY}      # Use env vars, NEVER hardcode
+  api_secret: ${EXCHANGE_API_SECRET}
+  sandbox: true                     # Testnet for live mode
+
+trading:
+  symbols: [BTC/USDT, ETH/USDT]
+  timeframe: 1h
+  quote_currency: USDT
+  initial_capital: 10000.0
+
+risk:
+  max_position_pct: 0.10            # Max 10% of capital per position
+  max_open_positions: 5
+  stop_loss_pct: 0.02               # 2% stop loss
+  take_profit_pct: 0.05             # 5% take profit
+  max_daily_loss_pct: 0.05          # 5% daily loss circuit breaker
+
+strategies:
+  active:
+    - name: sma_crossover
+      params: {fast: 10, slow: 30}
+    - name: rsi
+      params: {period: 14, oversold: 30, overbought: 70}
+    - name: macd
+      params: {fast: 12, slow: 26, signal: 9}
+    - name: bollinger_bands
+      params: {period: 20, std_dev: 2.0}
+    - name: mean_reversion
+      params: {lookback: 20, entry_z: 2.0, exit_z: 0.5}
+
+backtest:
+  start_date: "2025-01-01"
+  end_date: "2026-12-01"
+  commission_pct: 0.001             # 0.1% taker fee
+  slippage_pct: 0.0005
+
+logging:
+  level: INFO
+  file: logs/quantforge.log
